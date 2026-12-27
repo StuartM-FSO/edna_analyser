@@ -1,4 +1,8 @@
 #include "debug_print.h"
+#include "system.h"
+#include "time_helpers.h"
+#include "gpio.h"
+#include <Wire.h>
 
 #define DEBUG_ENABLED 1
 
@@ -16,12 +20,81 @@
   #define d_init(...)
 #endif
 
-void setup() {
-  // put your setup code here, to run once:
 
+
+typedef enum{
+  TASK_OK = 0,
+  TASK_FAILED_FUNCTION_CALL,
+  TASK_FAILED
+} task_state_t;
+
+constexpr uint32_t FREQUENCY_LED_FLASH_MS = 1000U;
+
+
+void setup() {
+  bool init_success = false;
+
+  d_init();
+
+  Wire.begin();
+
+  if(system_init() != STATE_OK){
+    d_println("Failed system init");
+  } else if(gpio_init() != GPIO_OK){
+    d_println("Failed gpio init");
+  } else {
+    d_println("Starting...");
+    init_success = true;
+  }
+
+  if(!init_success){
+    d_println("FAILED");
+    for(;;);
+  }
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-
+  if(task_scheduler() != TASK_OK){
+    // Failure
+  }
 }
+
+
+task_state_t task_scheduler(void){
+  system_timers_t local_timers = {};
+  uint32_t now = millis();
+
+  if(system_get_timers(&local_timers) != STATE_OK){
+    return TASK_FAILED_FUNCTION_CALL;
+  }
+
+  if(has_timer_elapsed(now, local_timers.led_flash_ms, FREQUENCY_LED_FLASH_MS)){
+    if(task_flash_led() != TASK_OK){
+      return TASK_FAILED;
+    }
+    if(system_set_led_flash_time(now) != STATE_OK){
+      return TASK_FAILED_FUNCTION_CALL;
+    }
+  }
+
+  return TASK_OK;
+}
+
+task_state_t task_flash_led(void){
+  system_internal_state_t local_state = {};
+  bool led_next_state;
+
+  if(system_get_internal_state(&local_state) != STATE_OK){
+    return TASK_FAILED_FUNCTION_CALL;
+  }
+  led_next_state = !local_state.led_on;
+  if(gpio_led_builtin(led_next_state) != GPIO_OK){
+    return TASK_FAILED_FUNCTION_CALL;
+  }
+  if(system_set_led_on(led_next_state) != STATE_OK){
+    return TASK_FAILED_FUNCTION_CALL;
+  }
+  return TASK_OK;
+}
+
+
