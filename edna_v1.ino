@@ -2,6 +2,7 @@
 #include "system.h"
 #include "time_helpers.h"
 #include "gpio.h"
+#include "display_hal.h"
 #include <Wire.h>
 
 #define DEBUG_ENABLED 1
@@ -42,6 +43,8 @@ void setup() {
     d_println("Failed system init");
   } else if(gpio_init() != GPIO_OK){
     d_println("Failed gpio init");
+  } else if(display_init() != DISPLAY_STATUS_OK){
+    d_println("Failed display init");
   } else {
     d_println("Starting...");
     init_success = true;
@@ -51,6 +54,8 @@ void setup() {
     d_println("FAILED");
     for(;;);
   }
+
+  
 }
 
 void loop() {
