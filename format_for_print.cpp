@@ -24,24 +24,37 @@ void format_ppo2_to_text(const uint16_t value, char output[FORMATTING_PPO2_STR_L
     }
 }
 
-void format_fo2_to_text(const uint16_t value, char output[FORMATTING_PPO2_STR_LEN]){
-    bool within_bounds = (value <= 9999U);
-
-    if (within_bounds) {
+void format_fo2_to_text(const uint16_t value, char output[FORMATTING_FO2_STR_LEN]){
+    if (value <= 1200U) {
         uint16_t integer_part = value / 10U;
         uint16_t fractional_part = value % 10U;
 
-        output[0] = (char)('0' + (integer_part / 10U));
-        output[1] = (char)('0' + (integer_part % 10U));
-        output[2] = '.';
-        output[3] = (char)('0' + fractional_part);
-        output[4] = '\0';
+        if (integer_part < 10U) {
+            output[0] = (char)('0' + integer_part);
+            output[1] = '.';
+            output[2] = (char)('0' + fractional_part);
+            output[3] = '\0';
+        } else if (integer_part < 100U) {
+            output[0] = (char)('0' + (integer_part / 10U));
+            output[1] = (char)('0' + (integer_part % 10U));
+            output[2] = '.';
+            output[3] = (char)('0' + fractional_part);
+            output[4] = '\0';
+        } else {
+            output[0] = (char)('0' + (integer_part / 100U));
+            output[1] = (char)('0' + ((integer_part / 10U) % 10U));
+            output[2] = (char)('0' + (integer_part % 10U));
+            output[3] = '.';
+            output[4] = (char)('0' + fractional_part);
+            output[5] = '\0';
+        }
     } else {
         output[0] = '-';
         output[1] = '-';
-        output[2] = '.';
-        output[3] = '-';
-        output[4] = '\0';
+        output[2] = '-';
+        output[3] = '.';
+        output[4] = '-';
+        output[5] = '\0';
     }
 }
 

@@ -152,8 +152,8 @@ display_status_t display_update(void){
     return DISPLAY_STATUS_NOT_INITIALIZED;
   }
 
-  char buffer[FORMATTING_PPO2_STR_LEN] = {};
-  uint16_t test_value = 1001U;
+  char buffer[FORMATTING_FO2_STR_LEN] = {};
+  uint16_t test_value = 52U;
 
   format_fo2_to_text(test_value, buffer);
 
