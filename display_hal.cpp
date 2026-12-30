@@ -1,3 +1,4 @@
+#include <sys/_stdint.h>
 // NOTES
 // 1. display_clear() only clears the buffer. User must call display_update to flush and clear screen
 // 2. Potential for cursor set to overflow if larger text size is used. But text size (1) is only ever used.
@@ -29,10 +30,9 @@ static constexpr uint8_t TEXT_COLOUR_BLACK = 0U;
 static constexpr uint8_t DISPLAY_WIDTH = 128U;
 static constexpr uint8_t DISPLAY_HEIGHT = 32U;
 static constexpr uint8_t DISPLAY_I2C_ADDR = 0x3C;
-static constexpr uint8_t LINE_PPO2 = 0U;
-static constexpr uint8_t LINE_MV = 8U;
 static constexpr uint8_t TEXT_SIZE_SMALL = 1U;
 static constexpr uint8_t TEXT_SIZE_LARGE = 2U;
+static constexpr uint8_t LAYOUT_FO2_COLUMN = 0U;
 
 typedef struct{
     bool initialised;
@@ -144,6 +144,21 @@ display_status_t display_preset_message(const display_msg_t message_code){
   if(error_flag){
     return DISPLAY_STATUS_UNKNOWN_ERROR;
   }
+  return DISPLAY_STATUS_OK;
+}
+
+display_status_t display_update(void){
+  if(!state.initialised){
+    return DISPLAY_STATUS_NOT_INITIALIZED;
+  }
+
+  state.device.setCursor(LAYOUT_FO2_COLUMN, 0U);
+  state.device.setTextSize(TEXT_SIZE_LARGE);
+  state.device.println("100.0%");
+  state.device.setTextSize(1);
+  state.device.println("MOD: 30m");
+  state.device.println("Raw: 50mV");
+  state.device.display();
   return DISPLAY_STATUS_OK;
 }
 

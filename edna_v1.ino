@@ -55,7 +55,7 @@ void setup() {
     for(;;);
   }
 
-  
+  display_update();
 }
 
 void loop() {

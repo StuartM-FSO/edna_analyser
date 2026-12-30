@@ -33,5 +33,6 @@ display_status_t display_set_contrast(const uint8_t level);
 display_status_t display_off(void);
 display_status_t display_on(void);
 display_status_t display_preset_message(const display_msg_t message_code);
+display_status_t display_update(void);
 
 #endif /* DISPLAY_HAL_H */
