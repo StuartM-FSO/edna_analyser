@@ -5,8 +5,7 @@
 #include <Arduino.h>
 #include <stdint.h>
 
-typedef enum
-{
+typedef enum{
     DISPLAY_STATUS_OK = 0,
     DISPLAY_STATUS_NOT_INITIALIZED,
     DISPLAY_STATUS_INIT_FAILED,
@@ -14,6 +13,11 @@ typedef enum
     DISPLAY_STATUS_HW_ERROR,
     DISPLAY_STATUS_UNKNOWN_ERROR
 } display_status_t;
+
+typedef struct{
+  uint16_t fo2_x1000;
+  
+} display_data_t;
 
 typedef enum{
   DISPLAY_MSG_ZERO = 0U,
