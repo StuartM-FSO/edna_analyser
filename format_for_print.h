@@ -15,5 +15,6 @@ void format_ppo2_to_text(const uint16_t value, char output[FORMATTING_PPO2_STR_L
 void format_integer_for_display(uint16_t value, char buffer[FORMATTING_INTEGER_STR_LEN]);
 void format_mV_to_V(const uint16_t value, char output[FORMATTING_VOLTAGE_STR_LEN]);
 void format_fo2_to_text(const uint16_t value, char output[FORMATTING_FO2_STR_LEN]);
+void round_integer_to_closest_ten(const uint16_t original, uint16_t * const result);
 
 #endif

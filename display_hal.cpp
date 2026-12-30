@@ -152,10 +152,16 @@ display_status_t display_update(void){
     return DISPLAY_STATUS_NOT_INITIALIZED;
   }
 
-  char buffer[FORMATTING_FO2_STR_LEN] = {};
-  uint16_t test_value = 52U;
+  //char buffer[FORMATTING_FO2_STR_LEN] = {};
+  uint16_t test_value = 0U;
 
-  format_fo2_to_text(test_value, buffer);
+  //format_fo2_to_text(test_value, buffer);
+
+  
+  char buffer[FORMATTING_INTEGER_STR_LEN];
+  uint16_t result = 0U;
+  round_integer_to_closest_ten(test_value, &result);
+  format_integer_for_display(result, buffer);
 
   state.device.setCursor(LAYOUT_FO2_COLUMN, 0U);
   state.device.setTextSize(TEXT_SIZE_LARGE);
