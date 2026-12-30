@@ -152,9 +152,16 @@ display_status_t display_update(void){
     return DISPLAY_STATUS_NOT_INITIALIZED;
   }
 
+  char buffer[FORMATTING_PPO2_STR_LEN] = {};
+  uint16_t test_value = 1001U;
+
+  format_fo2_to_text(test_value, buffer);
+
   state.device.setCursor(LAYOUT_FO2_COLUMN, 0U);
   state.device.setTextSize(TEXT_SIZE_LARGE);
-  state.device.println("100.0%");
+  state.device.print("fO2:");
+  state.device.print(buffer);
+  state.device.println("%");
   state.device.setTextSize(1);
   state.device.println("MOD: 30m");
   state.device.println("Raw: 50mV");
