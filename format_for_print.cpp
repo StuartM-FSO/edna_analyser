@@ -104,14 +104,14 @@ void format_mV_to_V(const uint16_t value, char output[FORMATTING_PPO2_STR_LEN]){
     }
 }
 
-void round_integer_to_closest_ten(const uint16_t original, uint16_t * const result){
+uint16_t round_integer_to_closest_ten(const uint16_t original){
   uint16_t rounded_down = (original / 10) * 10;
   uint16_t units = original - rounded_down;
   
   if(units < 5){
-    *result = rounded_down;
+    return rounded_down;
   } else {
-    *result = rounded_down + 10U;
+    return rounded_down + 10U;
   }
 }
 
