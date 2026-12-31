@@ -172,7 +172,7 @@ display_status_t display_update(const display_data_t display_data){
   format_integer_for_display(working_mv, buffer_mv);
   format_integer_for_display(working_mod, buffer_mod);
 
-
+  state.device.clearDisplay();
   state.device.setCursor(LAYOUT_FO2_COLUMN, 0U);
   state.device.setTextSize(TEXT_SIZE_LARGE);
   state.device.print("fO2:");

@@ -59,11 +59,6 @@ void setup() {
     d_println("FAILED");
     for(;;);
   }
-
-  display_data_t disp;
-  disp.fo2_x1000 = 5;
-  disp.mod = calculate_mod(disp.fo2_x1000);
-  display_update(disp);
 }
 
 void loop() {
@@ -98,7 +93,7 @@ task_state_t task_scheduler(void){
       return TASK_FAILED_FUNCTION_CALL;
     }
   }
-  
+
   return TASK_OK;
 }
 
@@ -120,6 +115,31 @@ task_state_t task_flash_led(void){
 }
 
 task_state_t task_update_display(void){
+  system_internal_state_t local_state = {};
+  uint16_t current_fo2_x1000 = 0U;
+  uint16_t current_mv = 0U;
+  display_data_t display_vals = {};
+
+  if(system_get_internal_state(&local_state) != STATE_OK){
+    return TASK_FAILED_FUNCTION_CALL;
+  }
+
+  current_fo2_x1000 = 209U; // Temp value, will read live FO2 from ADC
+  current_mv = 12U; // Temp value, read live from ADC
+  if(current_fo2_x1000 == local_state.previous_fo2_displayed){
+    return TASK_OK; // No change, do not update display
+  }
+
+  display_vals.fo2_x1000 = current_fo2_x1000;
+  if(system_set_previous_fo2_displayed(current_fo2_x1000) != STATE_OK){
+    return TASK_FAILED_FUNCTION_CALL;
+  }
+  display_vals.mod = calculate_mod(current_fo2_x1000);
+  display_vals.mv = current_mv;
+  if(display_update(display_vals) != DISPLAY_STATUS_OK){
+    return TASK_FAILED_FUNCTION_CALL;
+  }
+  d_println("Display updated");
   return TASK_OK;
 }
 
@@ -133,7 +153,6 @@ uint16_t calculate_mod(const uint16_t fo2_x1000){
   }
 
   uint32_t mod_msw = (mod_x100_rounded - 100U) / 10U;
-  Serial.println(mod_msw);
 
   return (uint16_t)mod_msw;
 }
