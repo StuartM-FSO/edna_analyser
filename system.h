@@ -13,6 +13,7 @@ typedef enum{
 
 typedef struct{
   uint32_t led_flash_ms;
+  uint32_t display_update_ms;
 } system_timers_t;
 
 typedef struct{
@@ -24,6 +25,7 @@ system_state_t system_init(void);
 
 system_state_t system_get_timers(system_timers_t * const local_timers);
 system_state_t system_set_led_flash_time(const uint32_t flash_time);
+system_state_t system_set_display_update_time(const uint32_t now);
 
 system_state_t system_get_internal_state(system_internal_state_t * const local_state);
 system_state_t system_set_led_on(const bool led_on);

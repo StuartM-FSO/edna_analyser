@@ -31,6 +31,7 @@ typedef enum{
 } task_state_t;
 
 constexpr uint32_t FREQUENCY_LED_FLASH_MS = 1000U;
+constexpr uint32_t FREQUENCY_DISPLAY_UPDATE_MS = 500U;
 
 constexpr uint16_t MAX_PPO2_X1000 = 1600U;
 
@@ -89,6 +90,15 @@ task_state_t task_scheduler(void){
     }
   }
 
+  if(has_timer_elapsed(now, local_timers.display_update_ms, FREQUENCY_DISPLAY_UPDATE_MS)){
+    if(task_update_display() != TASK_OK){
+      return TASK_FAILED;
+    }
+    if(system_set_display_update_time(now) != STATE_OK){
+      return TASK_FAILED_FUNCTION_CALL;
+    }
+  }
+
   return TASK_OK;
 }
 
@@ -106,6 +116,10 @@ task_state_t task_flash_led(void){
   if(system_set_led_on(led_next_state) != STATE_OK){
     return TASK_FAILED_FUNCTION_CALL;
   }
+  return TASK_OK;
+}
+
+task_state_t task_update_display(void){
   return TASK_OK;
 }
 

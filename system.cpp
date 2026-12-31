@@ -17,6 +17,9 @@ system_state_t system_init(void){
 
   state.led_on = false;
 
+  systimers.led_flash_ms = 0U;
+  systimers.display_update_ms = 0U;
+
   state.initialised = true;
   return STATE_OK;
 }
@@ -31,6 +34,7 @@ system_state_t system_get_timers(system_timers_t * const local_timers){
   }
 
   local_timers->led_flash_ms = systimers.led_flash_ms;
+  local_timers->display_update_ms = systimers.display_update_ms;
 
   return STATE_OK;
 }
@@ -41,6 +45,15 @@ system_state_t system_set_led_flash_time(const uint32_t flash_time){
   }
 
   systimers.led_flash_ms = flash_time;
+  return STATE_OK;
+}
+
+system_state_t system_set_display_update_time(const uint32_t now){
+  if(!state.initialised){
+    return STATE_UNINITIALISED;
+  }
+
+  systimers.display_update_ms = now;
   return STATE_OK;
 }
 
