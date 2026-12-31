@@ -16,6 +16,7 @@ system_state_t system_init(void){
   }
 
   state.led_on = false;
+  state.previous_fo2_displayed = 0U;
 
   systimers.led_flash_ms = 0U;
   systimers.display_update_ms = 0U;
@@ -68,6 +69,7 @@ system_state_t system_get_internal_state(system_internal_state_t * const local_s
   }
 
   local_state->led_on = state.led_on;
+  local_state->previous_fo2_displayed = state.previous_fo2_displayed;
 
   return STATE_OK;
 }
@@ -78,5 +80,14 @@ system_state_t system_set_led_on(const bool led_on){
   }
 
   state.led_on = led_on;
+  return STATE_OK;
+}
+
+system_state_t system_set_previous_fo2_displayed(const uint16_t previous_fo2_x1000){
+  if(!state.initialised){
+    return STATE_UNINITIALISED;
+  }
+
+  state.previous_fo2_displayed = previous_fo2_x1000;
   return STATE_OK;
 }

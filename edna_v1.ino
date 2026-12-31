@@ -98,7 +98,7 @@ task_state_t task_scheduler(void){
       return TASK_FAILED_FUNCTION_CALL;
     }
   }
-
+  
   return TASK_OK;
 }
 
