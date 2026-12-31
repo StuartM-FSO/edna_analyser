@@ -166,11 +166,16 @@ display_status_t display_update(const display_data_t display_data){
   state.device.print("fO2:");
   state.device.print(buffer_fo2);
   state.device.println("%");
+
   state.device.setTextSize(1);
   state.device.print("MOD: ");
-  state.device.println(buffer_mod);
+  state.device.print(buffer_mod);
+  state.device.println("m");
+
   state.device.print("Raw: ");
-  state.device.println(buffer_mv);
+  state.device.print(buffer_mv);
+  state.device.println("mV");
+
   state.device.display();
   return DISPLAY_STATUS_OK;
 }

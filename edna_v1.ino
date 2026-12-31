@@ -60,7 +60,7 @@ void setup() {
   }
 
   display_data_t disp;
-  disp.fo2_x1000 = 1;
+  disp.fo2_x1000 = 1009;
   disp.mod = calculate_mod(disp.fo2_x1000);
   display_update(disp);
 }
