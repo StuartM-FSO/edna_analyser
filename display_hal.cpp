@@ -33,6 +33,10 @@ static constexpr uint8_t DISPLAY_I2C_ADDR = 0x3C;
 static constexpr uint8_t TEXT_SIZE_SMALL = 1U;
 static constexpr uint8_t TEXT_SIZE_LARGE = 2U;
 static constexpr uint8_t LAYOUT_FO2_COLUMN = 0U;
+static constexpr uint16_t MAX_FO2_FOR_PRINT = 2000U;
+static constexpr uint16_t MAX_MOD_FOR_PRINT = 999U;
+static constexpr uint16_t MAX_MV_FOR_PRINT = 999U;
+
 
 typedef struct{
     bool initialised;
@@ -148,17 +152,25 @@ display_status_t display_preset_message(const display_msg_t message_code){
 }
 
 display_status_t display_update(const display_data_t display_data){
+  uint16_t working_fo2 = 0U;
+  uint16_t working_mod = 0U;
+  uint16_t working_mv = 0U;
+
   if(!state.initialised){
     return DISPLAY_STATUS_NOT_INITIALIZED;
   }
+
+  working_fo2 = (display_data.fo2_x1000 > MAX_FO2_FOR_PRINT) ? MAX_FO2_FOR_PRINT : display_data.fo2_x1000;
+  working_mod = (display_data.mod > MAX_MOD_FOR_PRINT) ? MAX_MOD_FOR_PRINT : display_data.mod;
+  working_mv = (display_data.mv > MAX_MV_FOR_PRINT) ? MAX_MV_FOR_PRINT : display_data.mv;
 
   char buffer_fo2[FORMATTING_FO2_STR_LEN] = {};
   char buffer_mv[FORMATTING_INTEGER_STR_LEN];
   char buffer_mod[FORMATTING_INTEGER_STR_LEN];
 
-  format_fo2_to_text(display_data.fo2_x1000, buffer_fo2);
-  format_integer_for_display(display_data.mv, buffer_mv);
-  format_integer_for_display(display_data.mod, buffer_mod);
+  format_fo2_to_text(working_fo2, buffer_fo2);
+  format_integer_for_display(working_mv, buffer_mv);
+  format_integer_for_display(working_mod, buffer_mod);
 
 
   state.device.setCursor(LAYOUT_FO2_COLUMN, 0U);
@@ -170,7 +182,7 @@ display_status_t display_update(const display_data_t display_data){
   state.device.setTextSize(1);
   state.device.print("MOD: ");
   state.device.print(buffer_mod);
-  state.device.println("m");
+  state.device.println("m @ 1.6");
 
   state.device.print("Raw: ");
   state.device.print(buffer_mv);

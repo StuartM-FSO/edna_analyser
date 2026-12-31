@@ -1,6 +1,8 @@
 #include <sys/_stdint.h>
 #include "format_for_print.h"
 
+static constexpr uint16_t MAX_FO2_FOR_PRINT = 2000U;
+
 // Public
 
 void format_ppo2_to_text(const uint16_t value, char output[FORMATTING_PPO2_STR_LEN]){
@@ -26,7 +28,7 @@ void format_ppo2_to_text(const uint16_t value, char output[FORMATTING_PPO2_STR_L
 }
 
 void format_fo2_to_text(const uint16_t value, char output[FORMATTING_FO2_STR_LEN]){
-    if (value <= 1200U) {
+    if (value < MAX_FO2_FOR_PRINT) {
         uint16_t integer_part = value / 10U;
         uint16_t fractional_part = value % 10U;
 
