@@ -3,6 +3,7 @@
 #include "time_helpers.h"
 #include "gpio.h"
 #include "display_hal.h"
+#include "format_for_print.h"
 #include <Wire.h>
 
 #define DEBUG_ENABLED 1
@@ -55,7 +56,10 @@ void setup() {
     for(;;);
   }
 
-  display_update();
+  display_data_t disp;
+  disp.fo2_x1000 = 25;
+  disp.mod = calculate_mod(disp.fo2_x1000);
+  display_update(disp);
 }
 
 void loop() {
@@ -100,6 +104,32 @@ task_state_t task_flash_led(void){
     return TASK_FAILED_FUNCTION_CALL;
   }
   return TASK_OK;
+}
+
+
+
+
+uint16_t x_calculate_mod(const uint16_t fo2_x1000){
+  const uint16_t MAX_PPO2_X1000 = 1600;
+  uint16_t mod_x100 = 0U;
+  uint16_t mod_rounded_x100 = 0U;
+
+  mod_x100 = (1600 * 100 / fo2_x1000) - 100U;
+  round_integer_to_closest_ten(mod_x100, &mod_rounded_x100);
+  return mod_rounded_x100 / 10U;
+}
+
+uint16_t calculate_mod(const uint16_t fo2_x1000){
+  const uint16_t MAX_PPO2_X1000 = 1600U;
+  uint16_t mod_ata = 0U;
+  uint16_t mod_rounded_ata = 0U;
+  uint16_t mod_msw = 0U;
+
+  mod_ata = (MAX_PPO2_X1000 * 100) / fo2_x1000;
+  round_integer_to_closest_ten(mod_ata, &mod_rounded_ata);
+  mod_msw = (mod_rounded_ata / 10U) - 10U;
+  Serial.println(mod_msw);
+  return mod_msw;
 }
 
 

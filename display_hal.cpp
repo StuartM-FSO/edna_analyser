@@ -147,26 +147,30 @@ display_status_t display_preset_message(const display_msg_t message_code){
   return DISPLAY_STATUS_OK;
 }
 
-display_status_t display_update(void){
+display_status_t display_update(const display_data_t display_data){
   if(!state.initialised){
     return DISPLAY_STATUS_NOT_INITIALIZED;
   }
 
-  uint16_t test_value = 525;
+  char buffer_fo2[FORMATTING_FO2_STR_LEN] = {};
+  char buffer_mv[FORMATTING_INTEGER_STR_LEN];
+  char buffer_mod[FORMATTING_INTEGER_STR_LEN];
 
-  char buffer[FORMATTING_FO2_STR_LEN] = {};
-
-  format_fo2_to_text(test_value, buffer);
+  format_fo2_to_text(display_data.fo2_x1000, buffer_fo2);
+  format_integer_for_display(display_data.mv, buffer_mv);
+  format_integer_for_display(display_data.mod, buffer_mod);
 
 
   state.device.setCursor(LAYOUT_FO2_COLUMN, 0U);
   state.device.setTextSize(TEXT_SIZE_LARGE);
   state.device.print("fO2:");
-  state.device.print(buffer);
+  state.device.print(buffer_fo2);
   state.device.println("%");
   state.device.setTextSize(1);
-  state.device.println("MOD: 30m");
-  state.device.println("Raw: 50mV");
+  state.device.print("MOD: ");
+  state.device.println(buffer_mod);
+  state.device.print("Raw: ");
+  state.device.println(buffer_mv);
   state.device.display();
   return DISPLAY_STATUS_OK;
 }

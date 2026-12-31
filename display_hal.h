@@ -16,7 +16,8 @@ typedef enum{
 
 typedef struct{
   uint16_t fo2_x1000;
-  
+  uint16_t mv;
+  uint16_t mod;
 } display_data_t;
 
 typedef enum{
@@ -37,6 +38,6 @@ display_status_t display_set_contrast(const uint8_t level);
 display_status_t display_off(void);
 display_status_t display_on(void);
 display_status_t display_preset_message(const display_msg_t message_code);
-display_status_t display_update(void);
+display_status_t display_update(const display_data_t display_data);
 
 #endif /* DISPLAY_HAL_H */
